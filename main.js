@@ -113,6 +113,110 @@ function initCustomization() {
   });
 }
 
+/* ---------------- 3.5. СЕЗОННЫЙ СНЕГ (ДЕКАБРЬ — ФЕВРАЛЬ + ПЕРЕКЛЮЧАТЕЛЬ) ---------------- */
+function initWinterSnow() {
+  const canvas = document.getElementById("snow-canvas");
+  const toggleBtn = document.getElementById("snow-toggle");
+  if (!(canvas instanceof HTMLCanvasElement)) return;
+
+  const ctx = canvas.getContext("2d");
+  const STORAGE_KEY = "privatyz.snow.v1";
+
+  // Декабрь (11), Январь (0), Февраль (1)
+  const month = new Date().getMonth();
+  const isWinterSeason = month === 11 || month === 0 || month === 1;
+
+  let enabled = isWinterSeason;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "on") enabled = true;
+    if (saved === "off") enabled = false;
+  } catch {}
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let rafId = null;
+
+  const resize = () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  };
+
+  const createFlakes = () => {
+    const count = Math.min(80, Math.max(35, Math.floor(width / 22)));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.1 + Math.random() * 2.4,
+      speedY: 0.45 + Math.random() * 0.95,
+      drift: (Math.random() - 0.5) * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    }));
+  };
+
+  const render = () => {
+    if (!enabled) return;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const f of flakes) {
+      f.phase += 0.015;
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.phase) * 0.28;
+
+      if (f.y > height + 6) {
+        f.y = -6;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width + 6) f.x = -6;
+      if (f.x < -6) f.x = width + 6;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(226, 232, 240, ${f.alpha})`;
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(render);
+  };
+
+  const syncState = () => {
+    canvas.classList.toggle("is-visible", enabled);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("is-active", enabled);
+      toggleBtn.title = enabled ? "Выключить снег" : "Включить снег";
+    }
+
+    if (enabled) {
+      resize();
+      if (!flakes.length) createFlakes();
+      if (!rafId) rafId = requestAnimationFrame(render);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      ctx.clearRect(0, 0, width, height);
+    }
+  };
+
+  window.addEventListener("resize", () => {
+    if (!enabled) return;
+    resize();
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      enabled = !enabled;
+      try {
+        localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
+      } catch {}
+      syncState();
+    });
+  }
+
+  syncState();
+}
+
 /* ---------------- 4. МНОГОУРОВНЕВАЯ СЕКРЕТНАЯ РАЗБЛОКИРОВКА ---------------- */
 function initSecretReveal() {
   const secretSection = document.querySelector('[data-secret="snake"]');
@@ -809,7 +913,6 @@ function initReleasesShowcase() {
     const item = releases[activeIdx];
     if (!item || !countdownEl || !badgeEl) return;
 
-    // Если дата не указана (прочерк "-" в боте) -> трек в статусе "Скоро / Coming Soon"
     if (!item.release_date) {
       badgeEl.textContent = "COMING SOON";
       badgeEl.classList.remove("is-out");
@@ -948,6 +1051,7 @@ window.addEventListener("DOMContentLoaded", () => {
   typeNextChar();
   initLocalClock();
   initCustomization();
+  initWinterSnow();
   initSecretReveal();
   initSnakeGame();
   initSpotifyLive();

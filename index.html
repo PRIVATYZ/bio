@@ -19,6 +19,7 @@
       <div class="ambient-orb ambient-orb--2"></div>
     </div>
     <div class="noise" aria-hidden="true"></div>
+    <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
     <main class="container">
       <div class="bento-grid" id="bento-grid">
@@ -41,11 +42,24 @@
                 <span id="discord-status-text">online // dev</span>
               </button>
 
-              <div class="theme-switcher" role="group" aria-label="Выбор темы">
-                <button class="theme-dot is-active" data-set-theme="violet" title="Violet"></button>
-                <button class="theme-dot" data-set-theme="emerald" title="Emerald"></button>
-                <button class="theme-dot" data-set-theme="cyan" title="Cyan"></button>
-                <button class="theme-dot" data-set-theme="crimson" title="Crimson"></button>
+              <div class="controls-bar">
+                <div class="theme-switcher" role="group" aria-label="Выбор темы">
+                  <button class="theme-dot is-active" data-set-theme="violet" title="Violet"></button>
+                  <button class="theme-dot" data-set-theme="emerald" title="Emerald"></button>
+                  <button class="theme-dot" data-set-theme="cyan" title="Cyan"></button>
+                  <button class="theme-dot" data-set-theme="crimson" title="Crimson"></button>
+                  <button class="theme-dot" data-set-theme="orange" title="Orange"></button>
+                </div>
+
+                <button
+                  class="snow-toggle"
+                  id="snow-toggle"
+                  type="button"
+                  title="Включить / выключить снег"
+                  aria-label="Переключить снег"
+                >
+                  ❄
+                </button>
               </div>
             </div>
           </div>
@@ -118,7 +132,7 @@
             <a class="social-btn" href="https://steamcommunity.com/id/PRIVATYZZZ/" target="_blank" rel="noreferrer">
               <span class="social-btn__left">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5Zm2 2h10v6.9a5 5 0 1 1-10 0V6Zm5 3.2a3.8 3.8 0 0 0-3.8 3.8A3.8 3.8 0 0 0 12 16.8 3.8 3.8 0 0 0 15.8 13 3.8 3.8 0 0 0 12 9.2Z" />
+                  <path d="M11.98 2a10 10 0 0 0-9.9 8.63l5.32 2.2a2.82 2.82 0 0 1 1.6-.49l2.37-3.44v-.05a3.76 3.76 0 1 1 3.76 3.76h-.09l-3.38 2.41a2.83 2.83 0 0 1-5.61.46l-3.8-1.57A10 10 0 1 0 11.98 2Zm-3.65 15.1-1.22-.5a2.12 2.12 0 1 0 3.85-1.74l1.26.52a1.56 1.56 0 1 1-1.19 2.88l-2.7-1.16Zm9.3-6.25a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Zm-4.38 0a1.88 1.88 0 1 1 3.76 0 1.88 1.88 0 0 1-3.76 0Z" />
                 </svg>
                 <span>Steam</span>
               </span>
