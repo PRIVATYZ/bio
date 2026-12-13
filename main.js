@@ -85,7 +85,9 @@ function initCustomization() {
   const applyTheme = (theme) => {
     root.setAttribute("data-theme", theme);
     buttons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-set-theme") === theme);
+      const isActive = btn.getAttribute("data-set-theme") === theme;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     });
     try {
       localStorage.setItem(THEME_KEY, theme);
@@ -186,6 +188,7 @@ function initWinterSnow() {
     if (toggleBtn) {
       toggleBtn.classList.toggle("is-active", enabled);
       toggleBtn.title = enabled ? "Выключить снег" : "Включить снег";
+      toggleBtn.setAttribute("aria-pressed", String(enabled));
     }
 
     if (enabled) {
@@ -331,7 +334,7 @@ class LeaderboardService {
 
     if (!this.isCloud) return;
     try {
-      await fetch(`${this.url}/rest/v1/leaderboard`, {
+      const res = await fetch(`${this.url}/rest/v1/leaderboard`, {
         method: "POST",
         headers: {
           apikey: this.key,
@@ -341,6 +344,7 @@ class LeaderboardService {
         },
         body: JSON.stringify({ name, score })
       });
+      if (!res.ok) throw new Error(`Score save failed (${res.status})`);
     } catch (err) {
       console.warn("Cloud save error:", err);
     }
@@ -418,6 +422,7 @@ function initSnakeGame() {
   let stepMs = 115;
   let accMs = 0;
   let lastT = 0;
+  let animationFrameId = null;
 
   const cleanName = (v) => String(v || "").trim().slice(0, 16) || "Player";
 
@@ -471,6 +476,11 @@ function initSnakeGame() {
   }
 
   function resetGame() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+
     snake = [
       { x: 8, y: 10 },
       { x: 7, y: 10 },
@@ -548,13 +558,15 @@ function initSnakeGame() {
   function step() {
     dir = nextDir;
     const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    const eating = head.x === food.x && head.y === food.y;
+    const bodyToCheck = eating ? snake : snake.slice(0, -1);
 
     if (
       head.x < 0 ||
       head.y < 0 ||
       head.x >= gridSize ||
       head.y >= gridSize ||
-      snake.some((s) => s.x === head.x && s.y === head.y)
+      bodyToCheck.some((s) => s.x === head.x && s.y === head.y)
     ) {
       endGame();
       return;
@@ -562,7 +574,7 @@ function initSnakeGame() {
 
     snake.unshift(head);
 
-    if (head.x === food.x && head.y === food.y) {
+    if (eating) {
       score += 10;
       scoreEl.textContent = String(score);
       if (score % 50 === 0) stepMs = Math.max(55, stepMs - 8);
@@ -573,6 +585,7 @@ function initSnakeGame() {
   }
 
   function loop(t) {
+    animationFrameId = null;
     if (!running) return;
     if (!lastT) lastT = t;
     const dt = t - lastT;
@@ -587,7 +600,7 @@ function initSnakeGame() {
       }
     }
     draw();
-    requestAnimationFrame(loop);
+    animationFrameId = requestAnimationFrame(loop);
   }
 
   startBtn.addEventListener("click", () => {
@@ -614,6 +627,13 @@ function initSnakeGame() {
   window.addEventListener("keydown", (e) => {
     const secretOpen = !document.querySelector('[data-secret="snake"]')?.hidden;
     if (!secretOpen || !running) return;
+
+    if (
+      e.target instanceof Element &&
+      e.target.closest("input, textarea, select, button, a, [contenteditable='true'], [tabindex]")
+    ) {
+      return;
+    }
 
     if (e.key === " ") {
       e.preventDefault();

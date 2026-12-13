@@ -36,7 +36,6 @@
                 class="status-pill"
                 id="secret-trigger-pill"
                 type="button"
-                aria-label="Status"
               >
                 <span class="status-pill__dot" id="discord-dot"></span>
                 <span id="discord-status-text">online // dev</span>
@@ -44,11 +43,46 @@
 
               <div class="controls-bar">
                 <div class="theme-switcher" role="group" aria-label="Выбор темы">
-                  <button class="theme-dot is-active" data-set-theme="violet" title="Violet"></button>
-                  <button class="theme-dot" data-set-theme="emerald" title="Emerald"></button>
-                  <button class="theme-dot" data-set-theme="cyan" title="Cyan"></button>
-                  <button class="theme-dot" data-set-theme="crimson" title="Crimson"></button>
-                  <button class="theme-dot" data-set-theme="orange" title="Orange"></button>
+                  <button
+                    class="theme-dot is-active"
+                    data-set-theme="violet"
+                    type="button"
+                    aria-label="Фиолетовая тема"
+                    aria-pressed="true"
+                    title="Violet"
+                  ></button>
+                  <button
+                    class="theme-dot"
+                    data-set-theme="emerald"
+                    type="button"
+                    aria-label="Изумрудная тема"
+                    aria-pressed="false"
+                    title="Emerald"
+                  ></button>
+                  <button
+                    class="theme-dot"
+                    data-set-theme="cyan"
+                    type="button"
+                    aria-label="Голубая тема"
+                    aria-pressed="false"
+                    title="Cyan"
+                  ></button>
+                  <button
+                    class="theme-dot"
+                    data-set-theme="crimson"
+                    type="button"
+                    aria-label="Малиновая тема"
+                    aria-pressed="false"
+                    title="Crimson"
+                  ></button>
+                  <button
+                    class="theme-dot"
+                    data-set-theme="orange"
+                    type="button"
+                    aria-label="Оранжевая тема"
+                    aria-pressed="false"
+                    title="Orange"
+                  ></button>
                 </div>
 
                 <button
@@ -56,7 +90,8 @@
                   id="snow-toggle"
                   type="button"
                   title="Включить / выключить снег"
-                  aria-label="Переключить снег"
+                  aria-label="Снег"
+                  aria-pressed="false"
                 >
                   ❄
                 </button>
