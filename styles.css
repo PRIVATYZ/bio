@@ -378,6 +378,12 @@ body {
   transition: all 0.2s ease;
 }
 
+.language-toggle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+}
+
 .snow-toggle:hover {
   color: var(--text);
   border-color: var(--border-strong);

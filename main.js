@@ -3,32 +3,286 @@ const DB_CONFIG = {
   anonKey: "sb_publishable_ifZXCl1lXauq3OPcvdKI_w_zZp7clC_"
 };
 
-/* ---------------- 1. TYPEWRITER (BACKSPACE + CTRL+A) ---------------- */
-const phrases = [
-  "Приветствую, я PRIVATYZ.",
-  "Создаю минималистичные интерфейсы, скрипты на Lua и веб-приложения.",
-  "Люблю аккуратный код, плавные анимации и скрытые пасхалки.",
-  "Попробуй найти то, что спрятано на этой странице..."
-];
+const translations = {
+  ru: {
+    pageDescription: "Личная страница PRIVATYZ.",
+    switchToEnglish: "Переключить сайт на английский",
+    switchToRussian: "Переключить сайт на русский",
+    discordDevStatus: "в сети // разработка",
+    snowLabel: "Снег",
+    avatarAlt: "Аватар PRIVATYZ",
+    albumCover: "Обложка альбома",
+    playerPlaceholder: "Игрок",
+    accessGranted: "Доступ разрешён. Модуль Snake.exe загружен.",
+    themeGroup: "Выбор темы",
+    themeViolet: "Фиолетовая тема",
+    themeEmerald: "Изумрудная тема",
+    themeCyan: "Голубая тема",
+    themeCrimson: "Малиновая тема",
+    themeOrange: "Оранжевая тема",
+    snowOn: "Выключить снег",
+    snowOff: "Включить снег",
+    locationHeading: "МЕСТОПОЛОЖЕНИЕ И МЕСТНОЕ ВРЕМЯ",
+    locationValue: "Горно-Алтайск, RU",
+    stackHeading: "СТЕК И ФОКУС",
+    connect: "КОНТАКТЫ",
+    telegramChannel: "Канал Telegram",
+    musicLive: "МУЗЫКА LIVE",
+    offline: "НЕ В СЕТИ",
+    listeningNow: "СЕЙЧАС ИГРАЕТ",
+    nothingPlaying: "Ничего не играет",
+    musicOffline: "Музыка не воспроизводится",
+    noApiConnection: "Нет связи с API",
+    unknownArtist: "Неизвестный исполнитель",
+    coverAlt: "Обложка: {title}",
+    releases: "РЕЛИЗЫ // PRIVATYZ",
+    upcoming: "СКОРО",
+    comingSoon: "СКОРО",
+    outNow: "УЖЕ ВЫШЕЛ",
+    soon: "Скоро",
+    releaseLoading: "Загрузка релизов...",
+    newReleases: "Скоро новые релизы",
+    untitled: "Без названия",
+    previousTrack: "Предыдущий трек",
+    nextTrack: "Следующий трек",
+    listenPreview: "Слушать превью",
+    releaseCover: "Обложка релиза",
+    secretGame: "Секретная игра Змейка",
+    secretModule: "СЕКРЕТНЫЙ МОДУЛЬ // 0x534E4B",
+    databaseConnecting: "БД: подключение...",
+    databaseSupabase: "БД: глобальная Supabase",
+    databaseLocal: "БД: локальное хранилище",
+    score: "СЧЁТ",
+    topRecord: "РЕКОРД",
+    hideModule: "Скрыть модуль",
+    startHint: "Нажми «Старт» (WASD / стрелки)",
+    nickname: "НИКНЕЙМ",
+    snakeSkin: "ЦВЕТ ЗМЕЙКИ",
+    themeAccent: "Цвет темы",
+    matrixGreen: "Зелёный Matrix",
+    cyberGold: "Киберзолото",
+    stealthGhost: "Призрак",
+    start: "Старт",
+    pause: "Пауза",
+    resume: "Дальше",
+    reset: "Сброс",
+    again: "Снова",
+    restart: "Заново",
+    gameOver: "Игра окончена · Счёт: {score}",
+    leaderboard: "ГЛОБАЛЬНАЯ ТАБЛИЦА РЕКОРДОВ",
+    refresh: "Обновить",
+    loading: "Загрузка...",
+    noRecords: "Рекордов пока нет",
+    points: "очков",
+    discordOffline: "не в сети // отошёл",
+    discordOnline: "в сети",
+    discordIdle: "неактивен",
+    discordDnd: "не беспокоить",
+    discordDev: "разработка",
+    inApp: "в {app}",
+    days: "д",
+    hours: "ч",
+    minutes: "м",
+    seconds: "с",
+    yandexMusic: "Яндекс Музыка",
+    vkMusic: "VK Музыка",
+    typewriterPhrases: [
+      "Приветствую, я PRIVATYZ.",
+      "Создаю минималистичные интерфейсы, скрипты на Lua и веб-приложения.",
+      "Люблю аккуратный код, плавные анимации и скрытые пасхалки.",
+      "Попробуй найти то, что спрятано на этой странице..."
+    ]
+  },
+  en: {
+    pageDescription: "Personal bio page by PRIVATYZ.",
+    switchToEnglish: "Switch site to English",
+    switchToRussian: "Switch site to Russian",
+    discordDevStatus: "online // dev",
+    snowLabel: "Snow",
+    avatarAlt: "PRIVATYZ avatar",
+    albumCover: "Album cover",
+    playerPlaceholder: "Player",
+    accessGranted: "Access granted. Module Snake.exe loaded.",
+    themeGroup: "Choose a theme",
+    themeViolet: "Violet theme",
+    themeEmerald: "Emerald theme",
+    themeCyan: "Cyan theme",
+    themeCrimson: "Crimson theme",
+    themeOrange: "Orange theme",
+    snowOn: "Turn snow off",
+    snowOff: "Turn snow on",
+    locationHeading: "LOCATION & LOCAL TIME",
+    locationValue: "Gorno-Altaysk, RU",
+    stackHeading: "STACK & FOCUS",
+    connect: "CONNECT",
+    telegramChannel: "Telegram channel",
+    musicLive: "MUSIC LIVE",
+    offline: "OFFLINE",
+    listeningNow: "LISTENING NOW",
+    nothingPlaying: "Nothing is playing",
+    musicOffline: "No music is playing",
+    noApiConnection: "API connection unavailable",
+    unknownArtist: "Unknown Artist",
+    coverAlt: "Cover: {title}",
+    releases: "RELEASES // PRIVATYZ",
+    upcoming: "UPCOMING",
+    comingSoon: "COMING SOON",
+    outNow: "OUT NOW",
+    soon: "Coming soon",
+    releaseLoading: "Loading releases...",
+    newReleases: "New releases coming soon",
+    untitled: "Untitled",
+    previousTrack: "Previous track",
+    nextTrack: "Next track",
+    listenPreview: "Play preview",
+    releaseCover: "Release cover",
+    secretGame: "Secret Snake game",
+    secretModule: "SECRET MODULE // 0x534E4B",
+    databaseConnecting: "DB: Connecting...",
+    databaseSupabase: "DB: Supabase Global",
+    databaseLocal: "DB: Local Storage",
+    score: "SCORE",
+    topRecord: "TOP RECORD",
+    hideModule: "Hide module",
+    startHint: "Press Start (WASD / Arrows)",
+    nickname: "NICKNAME",
+    snakeSkin: "SNAKE SKIN",
+    themeAccent: "Theme Accent",
+    matrixGreen: "Matrix Green",
+    cyberGold: "Cyber Gold",
+    stealthGhost: "Stealth Ghost",
+    start: "Start",
+    pause: "Pause",
+    resume: "Resume",
+    reset: "Reset",
+    again: "Play again",
+    restart: "Restart",
+    gameOver: "Game over · Score: {score}",
+    leaderboard: "GLOBAL LEADERBOARD",
+    refresh: "Refresh",
+    loading: "Loading...",
+    noRecords: "No records yet",
+    points: "pts",
+    discordOffline: "offline // away",
+    discordOnline: "online",
+    discordIdle: "idle",
+    discordDnd: "do not disturb",
+    discordDev: "dev",
+    inApp: "in {app}",
+    days: "d",
+    hours: "h",
+    minutes: "m",
+    seconds: "s",
+    yandexMusic: "Yandex Music",
+    vkMusic: "VK Music",
+    typewriterPhrases: [
+      "Greetings, I'm PRIVATYZ.",
+      "I build minimalist interfaces, Lua scripts, and web apps.",
+      "I love clean code, smooth animations, and hidden easter eggs.",
+      "Try to find what's hidden on this page..."
+    ]
+  }
+};
 
-const el = document.getElementById("typewriter-text");
+let currentLanguage = "ru";
+const t = (key) => translations[currentLanguage][key] || key;
+const typewriterEl = document.getElementById("typewriter-text");
+let typewriterTimeout = null;
 let phraseIndex = 0;
 let charIndex = 0;
-let mode = "typing"; // "typing" | "backspace" | "selectAll"
+let mode = "typing";
 
+function applyLanguage(language, notify = true) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.title = "PRIVATYZ — Bio & Dev";
+
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = t("pageDescription");
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    element.title = t(element.dataset.i18nTitle);
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    element.alt = t(element.dataset.i18nAlt);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = t(element.dataset.i18nPlaceholder);
+  });
+
+  const languageButton = document.getElementById("language-toggle");
+  if (languageButton) {
+    languageButton.textContent = language === "ru" ? "EN" : "RU";
+    languageButton.title = t(language === "ru" ? "switchToEnglish" : "switchToRussian");
+    languageButton.setAttribute(
+      "aria-label",
+      t(language === "ru" ? "switchToEnglish" : "switchToRussian")
+    );
+    languageButton.setAttribute("aria-pressed", String(language === "en"));
+  }
+
+  if (notify) window.dispatchEvent(new Event("site-language-change"));
+}
+
+function initLanguageToggle() {
+  const languageButton = document.getElementById("language-toggle");
+  let savedLanguage = "ru";
+  try {
+    const saved = localStorage.getItem("privatyz.language.v1");
+    if (saved === "ru" || saved === "en") savedLanguage = saved;
+  } catch {}
+
+  applyLanguage(savedLanguage, false);
+
+  if (languageButton) {
+    languageButton.addEventListener("click", () => {
+      const nextLanguage = currentLanguage === "ru" ? "en" : "ru";
+      applyLanguage(nextLanguage);
+      try {
+        localStorage.setItem("privatyz.language.v1", nextLanguage);
+      } catch {}
+    });
+  }
+}
+
+function scheduleTypewriter(delay) {
+  clearTimeout(typewriterTimeout);
+  typewriterTimeout = setTimeout(typeNextChar, delay);
+}
+
+function restartTypewriter() {
+  clearTimeout(typewriterTimeout);
+  phraseIndex = 0;
+  charIndex = 0;
+  mode = "typing";
+  if (typewriterEl) {
+    typewriterEl.textContent = "";
+    typewriterEl.classList.remove("is-selected");
+  }
+  typeNextChar();
+}
+
+/* ---------------- 1. TYPEWRITER (BACKSPACE + CTRL+A) ---------------- */
 function typeNextChar() {
-  if (!el) return;
+  if (!typewriterEl) return;
+  const phrases = t("typewriterPhrases");
   const current = phrases[phraseIndex];
 
   if (mode === "typing") {
-    el.classList.remove("is-selected");
+    typewriterEl.classList.remove("is-selected");
     if (charIndex < current.length) {
       charIndex += 1;
-      el.textContent = current.slice(0, charIndex);
+      typewriterEl.textContent = current.slice(0, charIndex);
       const humanDelay = 30 + Math.random() * 25;
-      setTimeout(typeNextChar, humanDelay);
+      scheduleTypewriter(humanDelay);
     } else {
-      setTimeout(() => {
+      typewriterTimeout = setTimeout(() => {
         mode = Math.random() < 0.25 ? "selectAll" : "backspace";
         typeNextChar();
       }, 1500);
@@ -36,43 +290,52 @@ function typeNextChar() {
   } else if (mode === "backspace") {
     if (charIndex > 0) {
       charIndex -= 1;
-      el.textContent = current.slice(0, charIndex);
-      setTimeout(typeNextChar, 22);
+      typewriterEl.textContent = current.slice(0, charIndex);
+      scheduleTypewriter(22);
     } else {
       phraseIndex = (phraseIndex + 1) % phrases.length;
       mode = "typing";
-      setTimeout(typeNextChar, 320);
+      scheduleTypewriter(320);
     }
   } else if (mode === "selectAll") {
-    el.classList.add("is-selected");
-    setTimeout(() => {
-      el.classList.remove("is-selected");
+    typewriterEl.classList.add("is-selected");
+    typewriterTimeout = setTimeout(() => {
+      typewriterEl.classList.remove("is-selected");
       charIndex = 0;
-      el.textContent = "";
+      typewriterEl.textContent = "";
       phraseIndex = (phraseIndex + 1) % phrases.length;
       mode = "typing";
-      setTimeout(typeNextChar, 350);
+      scheduleTypewriter(350);
     }, 340);
   }
 }
+
+window.addEventListener("site-language-change", restartTypewriter);
 
 /* ---------------- 2. ЖИВОЕ ВРЕМЯ В ГОРНО-АЛТАЙСКЕ (UTC+7) ---------------- */
 function initLocalClock() {
   const clockEl = document.getElementById("local-clock");
   if (!clockEl) return;
 
-  const formatter = new Intl.DateTimeFormat("ru-RU", {
+  const options = {
     timeZone: "Asia/Barnaul",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit"
-  });
+  };
+  let formatter;
 
   const tick = () => {
     clockEl.textContent = formatter.format(new Date());
   };
 
-  tick();
+  const updateFormatter = () => {
+    formatter = new Intl.DateTimeFormat(currentLanguage === "ru" ? "ru-RU" : "en-GB", options);
+    tick();
+  };
+
+  updateFormatter();
+  window.addEventListener("site-language-change", updateFormatter);
   setInterval(tick, 1000);
 }
 
@@ -187,7 +450,7 @@ function initWinterSnow() {
     canvas.classList.toggle("is-visible", enabled);
     if (toggleBtn) {
       toggleBtn.classList.toggle("is-active", enabled);
-      toggleBtn.title = enabled ? "Выключить снег" : "Включить снег";
+      toggleBtn.title = t(enabled ? "snowOn" : "snowOff");
       toggleBtn.setAttribute("aria-pressed", String(enabled));
     }
 
@@ -217,6 +480,7 @@ function initWinterSnow() {
     });
   }
 
+  window.addEventListener("site-language-change", syncState);
   syncState();
 }
 
@@ -246,7 +510,7 @@ function initSecretReveal() {
   );
   window.unlock = () => {
     reveal();
-    return "Access granted. Module Snake.exe loaded.";
+    return t("accessGranted");
   };
 
   const konami = [
@@ -388,9 +652,12 @@ function initSnakeGame() {
   const dbStatusEl = document.getElementById("db-status");
 
   const db = new LeaderboardService(DB_CONFIG);
-  if (dbStatusEl) {
-    dbStatusEl.textContent = db.isCloud ? "DB: Supabase Global" : "DB: Local Storage";
-  }
+  const updateDatabaseStatus = () => {
+    if (dbStatusEl) {
+      dbStatusEl.textContent = db.isCloud ? t("databaseSupabase") : t("databaseLocal");
+    }
+  };
+  updateDatabaseStatus();
 
   const SKINS = {
     theme: () => {
@@ -423,27 +690,28 @@ function initSnakeGame() {
   let accMs = 0;
   let lastT = 0;
   let animationFrameId = null;
+  let leaderboardRows = null;
 
-  const cleanName = (v) => String(v || "").trim().slice(0, 16) || "Player";
+  const cleanName = (v) => String(v || "").trim().slice(0, 16) || t("playerPlaceholder");
 
   try {
-    nameInput.value = cleanName(localStorage.getItem("snake.nick") || "Player");
+    const savedNickname = localStorage.getItem("snake.nick");
+    nameInput.value = savedNickname ? cleanName(savedNickname) : "";
   } catch {}
 
   nameInput.addEventListener("change", () => {
-    nameInput.value = cleanName(nameInput.value);
+    nameInput.value = String(nameInput.value || "").trim().slice(0, 16);
     try {
-      localStorage.setItem("snake.nick", nameInput.value);
+      if (nameInput.value) localStorage.setItem("snake.nick", nameInput.value);
+      else localStorage.removeItem("snake.nick");
     } catch {}
   });
 
-  async function renderLeaderboard() {
-    lbEl.innerHTML = `<li class="lb-item"><span class="lb-name">Загрузка...</span></li>`;
-    const list = await db.getTop(10);
+  function displayLeaderboard(list) {
     lbEl.innerHTML = "";
 
     if (!list.length) {
-      lbEl.innerHTML = `<li class="lb-item"><span class="lb-name">Рекордов пока нет</span></li>`;
+      lbEl.innerHTML = `<li class="lb-item"><span class="lb-name">${t("noRecords")}</span></li>`;
       bestEl.textContent = "0";
       return;
     }
@@ -457,12 +725,45 @@ function initSnakeGame() {
           <span class="lb-rank">#${idx + 1}</span>
           <span class="lb-name"></span>
         </span>
-        <span class="lb-score">${row.score} pts</span>
+        <span class="lb-score">${row.score} ${t("points")}</span>
       `;
       li.querySelector(".lb-name").textContent = cleanName(row.name);
       lbEl.appendChild(li);
     });
   }
+
+  async function renderLeaderboard() {
+    lbEl.innerHTML = `<li class="lb-item"><span class="lb-name">${t("loading")}</span></li>`;
+    leaderboardRows = await db.getTop(10);
+    displayLeaderboard(leaderboardRows);
+  }
+
+  const updateGameLanguage = () => {
+    updateDatabaseStatus();
+    startBtn.textContent = running
+      ? t("restart")
+      : gameOver
+        ? t("again")
+        : t("start");
+    pauseBtn.textContent = paused ? t("resume") : t("pause");
+
+    if (gameOver) {
+      statusEl.textContent = t("gameOver").replace("{score}", String(score));
+      statusEl.style.display = "block";
+    } else if (paused) {
+      statusEl.textContent = t("pause");
+      statusEl.style.display = "block";
+    } else if (!running) {
+      statusEl.textContent = t("startHint");
+      statusEl.style.display = "block";
+    } else {
+      statusEl.style.display = "none";
+    }
+
+    if (leaderboardRows) displayLeaderboard(leaderboardRows);
+    else lbEl.innerHTML = `<li class="lb-item"><span class="lb-name">${t("loading")}</span></li>`;
+  };
+  window.addEventListener("site-language-change", updateGameLanguage);
 
   function placeFood() {
     let c;
@@ -498,10 +799,10 @@ function initSnakeGame() {
     paused = false;
     gameOver = false;
     pauseBtn.disabled = true;
-    pauseBtn.textContent = "Пауза";
-    startBtn.textContent = "Старт";
+    pauseBtn.textContent = t("pause");
+    startBtn.textContent = t("start");
     statusEl.style.display = "block";
-    statusEl.textContent = "Нажми «Старт» (WASD / Стрелки)";
+    statusEl.textContent = t("startHint");
     draw();
   }
 
@@ -544,9 +845,9 @@ function initSnakeGame() {
     running = false;
     gameOver = true;
     pauseBtn.disabled = true;
-    startBtn.textContent = "Снова";
+    startBtn.textContent = t("again");
     statusEl.style.display = "block";
-    statusEl.textContent = `Game Over · Счёт: ${score}`;
+    statusEl.textContent = t("gameOver").replace("{score}", String(score));
     draw();
 
     if (score > 0) {
@@ -607,7 +908,7 @@ function initSnakeGame() {
     if (gameOver || running) resetGame();
     running = true;
     pauseBtn.disabled = false;
-    startBtn.textContent = "Рестарт";
+    startBtn.textContent = t("restart");
     statusEl.style.display = "none";
     requestAnimationFrame(loop);
   });
@@ -615,9 +916,9 @@ function initSnakeGame() {
   pauseBtn.addEventListener("click", () => {
     if (!running || gameOver) return;
     paused = !paused;
-    pauseBtn.textContent = paused ? "Дальше" : "Пауза";
+    pauseBtn.textContent = paused ? t("resume") : t("pause");
     statusEl.style.display = paused ? "block" : "none";
-    statusEl.textContent = "Пауза";
+    statusEl.textContent = t("pause");
   });
 
   resetBtn.addEventListener("click", resetGame);
@@ -698,12 +999,13 @@ function extractDominantRgb(img, fallback = "139, 92, 246") {
   }
 }
 
-/* ---------------- 7. SPOTIFY LIVE + DISCORD + АДАПТИВНАЯ ПОДСВЕТКА ---------------- */
-function initSpotifyLive() {
+/* ---------------- 7. DISCORD MUSIC ACTIVITY + АДАПТИВНАЯ ПОДСВЕТКА ---------------- */
+function initMusicActivity() {
   const DISCORD_ID = "744792534605365328";
 
   const cardEl = document.getElementById("spotify-card");
   const stateEl = document.getElementById("spotify-state");
+  const serviceLabelEl = document.getElementById("music-service-label");
   const linkEl = document.getElementById("spotify-link");
   const coverEl = document.getElementById("spotify-cover");
   const trackEl = document.getElementById("spotify-track");
@@ -717,52 +1019,96 @@ function initSpotifyLive() {
 
   const fallbackCover = coverEl.src;
   let timestamps = null;
+  let latestPresence = null;
   let lastArtUrl = "";
+  let fallbackAccent = "29, 185, 84";
 
   coverEl.addEventListener("load", () => {
     if (!cardEl) return;
     if (coverEl.src && coverEl.src !== fallbackCover) {
-      cardEl.style.setProperty("--sp-rgb", extractDominantRgb(coverEl, "29, 185, 84"));
+      cardEl.style.setProperty("--sp-rgb", extractDominantRgb(coverEl, fallbackAccent));
     } else {
-      cardEl.style.setProperty("--sp-rgb", "29, 185, 84");
+      cardEl.style.setProperty("--sp-rgb", fallbackAccent);
     }
   });
 
-  const setOffline = (reason = "Spotify в оффлайне") => {
+  coverEl.addEventListener("error", () => {
+    if (coverEl.src === fallbackCover) return;
+    coverEl.src = fallbackCover;
+    if (cardEl) cardEl.style.setProperty("--sp-rgb", fallbackAccent);
+  });
+
+  const setOffline = (reason = t("musicOffline")) => {
     timestamps = null;
     lastArtUrl = "";
-    stateEl.textContent = "OFFLINE";
+    fallbackAccent = "29, 185, 84";
+    if (serviceLabelEl) serviceLabelEl.textContent = t("musicLive");
+    stateEl.textContent = t("offline");
     stateEl.classList.remove("is-live");
     linkEl.classList.add("is-offline");
     linkEl.href = "https://open.spotify.com";
+    linkEl.removeAttribute("aria-disabled");
     coverEl.src = fallbackCover;
-    if (cardEl) cardEl.style.setProperty("--sp-rgb", "29, 185, 84");
-    trackEl.textContent = "Ничего не играет";
+    coverEl.alt = t("albumCover");
+    if (cardEl) cardEl.style.setProperty("--sp-rgb", fallbackAccent);
+    trackEl.textContent = t("nothingPlaying");
     artistEl.textContent = reason;
     if (progWrap) progWrap.hidden = true;
+  };
+
+  const getActivityArtwork = (activity) => {
+    const rawImage = activity.assets?.large_image_url || activity.assets?.large_image || "";
+    if (/^https?:\/\//i.test(rawImage)) return rawImage;
+    if (rawImage.startsWith("spotify:")) {
+      return `https://i.scdn.co/image/${rawImage.slice("spotify:".length)}`;
+    }
+    if (rawImage.startsWith("mp:external/")) {
+      return `https://media.discordapp.net/external/${rawImage.slice("mp:external/".length)}`;
+    }
+    if (rawImage.startsWith("external/")) {
+      return `https://media.discordapp.net/${rawImage}`;
+    }
+    if (rawImage && activity.application_id) {
+      return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${encodeURIComponent(rawImage)}.png`;
+    }
+    return fallbackCover;
   };
 
   const extractTrack = (data) => {
     if (!data) return null;
 
     if (data.spotify && data.spotify.song) {
-      return data.spotify;
+      return {
+        ...data.spotify,
+        provider: "Spotify",
+        providerKey: "spotify"
+      };
     }
 
     if (Array.isArray(data.activities)) {
-      const act = data.activities.find((a) => a.type === 2 || a.id === "spotify:1");
+      const hasTrackInfo = (activity) => Boolean(activity?.details);
+      const isKnownMusicProvider = (activity) => {
+        const appName = String(activity.name || "").toLowerCase();
+        return appName.includes("spotify") ||
+          appName.includes("yandex") ||
+          appName.includes("яндекс");
+      };
+      const act =
+        data.activities.find((activity) => hasTrackInfo(activity) && isKnownMusicProvider(activity)) ||
+        data.activities.find((activity) => hasTrackInfo(activity) && activity.type === 2);
       if (act && act.details) {
-        const rawImg = act.assets?.large_image || "";
-        const artUrl = rawImg.startsWith("spotify:")
-          ? `https://i.scdn.co/image/${rawImg.replace("spotify:", "")}`
-          : fallbackCover;
+        const appName = String(act.name || "").toLowerCase();
+        const isYandex = appName.includes("yandex") || appName.includes("яндекс");
+        const isSpotify = appName.includes("spotify") || act.id === "spotify:1";
 
         return {
           song: act.details,
-          artist: act.state || "Unknown Artist",
-          album_art_url: artUrl,
+          artist: act.state || t("unknownArtist"),
+          album_art_url: getActivityArtwork(act),
           track_id: act.sync_id || "",
-          timestamps: act.timestamps || null
+          timestamps: act.timestamps || null,
+          provider: isYandex ? t("yandexMusic") : isSpotify ? "Spotify" : act.name || t("musicLive"),
+          providerKey: isYandex ? "yandex" : isSpotify ? "spotify" : "other"
         };
       }
     }
@@ -770,21 +1116,41 @@ function initSpotifyLive() {
     return null;
   };
 
-  const updateSpotify = (data) => {
+  const updateMusic = (data) => {
     const track = extractTrack(data);
     if (!track) {
       setOffline();
       return;
     }
 
-    stateEl.textContent = "LISTENING NOW";
+    const providerName = track.providerKey === "yandex" ? t("yandexMusic") : track.provider;
+    if (serviceLabelEl) serviceLabelEl.textContent = `${providerName.toLocaleUpperCase(currentLanguage === "ru" ? "ru-RU" : "en-US")} LIVE`;
+    stateEl.textContent = t("listeningNow");
     stateEl.classList.add("is-live");
     linkEl.classList.remove("is-offline");
-    linkEl.href = track.track_id
-      ? `https://open.spotify.com/track/${track.track_id}`
-      : "https://open.spotify.com";
+    if (track.providerKey === "yandex") {
+      const searchText = `${track.song} ${track.artist || ""}`.trim();
+      linkEl.href = `https://music.yandex.ru/search?text=${encodeURIComponent(searchText)}`;
+      linkEl.removeAttribute("aria-disabled");
+    } else if (track.providerKey === "spotify") {
+      linkEl.href = track.track_id
+        ? `https://open.spotify.com/track/${track.track_id}`
+        : "https://open.spotify.com";
+      linkEl.removeAttribute("aria-disabled");
+    } else {
+      linkEl.removeAttribute("href");
+      linkEl.setAttribute("aria-disabled", "true");
+    }
 
     const nextArt = track.album_art_url || fallbackCover;
+    fallbackAccent = track.providerKey === "yandex"
+      ? "255, 51, 51"
+      : track.providerKey === "spotify"
+        ? "29, 185, 84"
+        : "56, 189, 248";
+    if (nextArt === fallbackCover && cardEl) {
+      cardEl.style.setProperty("--sp-rgb", fallbackAccent);
+    }
     if (nextArt !== lastArtUrl) {
       lastArtUrl = nextArt;
       coverEl.src = nextArt;
@@ -792,6 +1158,7 @@ function initSpotifyLive() {
 
     trackEl.textContent = track.song;
     artistEl.textContent = String(track.artist || "").replace(/;/g, ",");
+    coverEl.alt = t("coverAlt").replace("{title}", track.song);
     timestamps = track.timestamps || null;
     if (progWrap) progWrap.hidden = !timestamps;
     tickProgress();
@@ -808,13 +1175,30 @@ function initSpotifyLive() {
       : null;
 
     if (status === "offline") {
-      statusTextEl.textContent = "offline // away";
+      statusTextEl.textContent = t("discordOffline");
     } else if (appActivity) {
-      statusTextEl.textContent = `in ${appActivity.name}`;
+      const activityName = /yandex|яндекс/i.test(appActivity.name)
+        ? t("yandexMusic")
+        : appActivity.name;
+      statusTextEl.textContent = t("inApp").replace("{app}", activityName);
     } else {
-      statusTextEl.textContent = `${status} // dev`;
+      const statusText = {
+        online: t("discordOnline"),
+        idle: t("discordIdle"),
+        dnd: t("discordDnd")
+      }[status] || status;
+      statusTextEl.textContent = `${statusText} // ${t("discordDev")}`;
     }
   };
+
+  window.addEventListener("site-language-change", () => {
+    if (latestPresence) {
+      updateMusic(latestPresence);
+      updateDiscordStatus(latestPresence);
+    } else {
+      setOffline();
+    }
+  });
 
   const tickProgress = () => {
     if (!timestamps || !timestamps.start || !timestamps.end || !progBar) return;
@@ -842,7 +1226,8 @@ function initSpotifyLive() {
         const json = await res.json();
 
         if (json?.success && json?.data) {
-          updateSpotify(json.data);
+          latestPresence = json.data;
+          updateMusic(json.data);
           updateDiscordStatus(json.data);
           return;
         }
@@ -850,7 +1235,8 @@ function initSpotifyLive() {
       }
     }
 
-    setOffline("Нет связи с API");
+    latestPresence = null;
+    setOffline(t("noApiConnection"));
   }
 
   fetchLanyard();
@@ -934,22 +1320,22 @@ function initReleasesShowcase() {
     if (!item || !countdownEl || !badgeEl) return;
 
     if (!item.release_date) {
-      badgeEl.textContent = "COMING SOON";
+      badgeEl.textContent = t("comingSoon");
       badgeEl.classList.remove("is-out");
       countdownEl.hidden = false;
-      countdownEl.textContent = "Скоро";
+      countdownEl.textContent = t("soon");
       return;
     }
 
     const diff = new Date(item.release_date).getTime() - Date.now();
     if (diff <= 0) {
       countdownEl.hidden = true;
-      badgeEl.textContent = "OUT NOW";
+      badgeEl.textContent = t("outNow");
       badgeEl.classList.add("is-out");
       return;
     }
 
-    badgeEl.textContent = "UPCOMING";
+    badgeEl.textContent = t("upcoming");
     badgeEl.classList.remove("is-out");
     countdownEl.hidden = false;
 
@@ -959,7 +1345,11 @@ function initReleasesShowcase() {
     const mins = Math.floor((totalSec % 3600) / 60);
     const secs = totalSec % 60;
 
-    countdownEl.textContent = `${String(days).padStart(2, "0")}d : ${String(hours).padStart(2, "0")}h : ${String(mins).padStart(2, "0")}m : ${String(secs).padStart(2, "0")}s`;
+    countdownEl.textContent =
+      `${String(days).padStart(2, "0")}${t("days")} : ` +
+      `${String(hours).padStart(2, "0")}${t("hours")} : ` +
+      `${String(mins).padStart(2, "0")}${t("minutes")} : ` +
+      `${String(secs).padStart(2, "0")}${t("seconds")}`;
   };
 
   setInterval(updateCountdown, 1000);
@@ -977,14 +1367,14 @@ function initReleasesShowcase() {
   const renderRelease = () => {
     const item = releases[activeIdx];
     if (!item) {
-      titleEl.textContent = "Скоро новые релизы";
+      titleEl.textContent = t("newReleases");
       metaEl.textContent = "PRIVATYZ";
       if (playBtn) playBtn.hidden = true;
       if (linksEl) linksEl.innerHTML = "";
       return;
     }
 
-    titleEl.textContent = item.title || "Untitled";
+    titleEl.textContent = item.title || t("untitled");
     metaEl.textContent = `${item.artist || "PRIVATYZ"} · ${item.genre || "Ambient"}`;
     coverEl.src = item.cover_url || fallbackCover;
 
@@ -995,8 +1385,8 @@ function initReleasesShowcase() {
     if (linksEl) {
       linksEl.innerHTML = "";
       const platforms = [
-        { label: "Яндекс Музыка", url: item.yandex_url },
-        { label: "VK Музыка", url: item.vk_url },
+        { label: t("yandexMusic"), url: item.yandex_url },
+        { label: t("vkMusic"), url: item.vk_url },
         { label: "Spotify", url: item.spotify_url }
       ];
 
@@ -1015,6 +1405,7 @@ function initReleasesShowcase() {
     renderDots();
     updateCountdown();
   };
+  window.addEventListener("site-language-change", renderRelease);
 
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
@@ -1068,12 +1459,13 @@ function initReleasesShowcase() {
 
 /* ---------------- ИНИЦИАЛИЗАЦИЯ ---------------- */
 window.addEventListener("DOMContentLoaded", () => {
+  initLanguageToggle();
   typeNextChar();
   initLocalClock();
   initCustomization();
   initWinterSnow();
   initSecretReveal();
   initSnakeGame();
-  initSpotifyLive();
+  initMusicActivity();
   initReleasesShowcase();
 });

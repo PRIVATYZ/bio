@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>PRIVATYZ — Bio & Dev</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Personal bio page by PRIVATYZ." />
+    <meta name="description" content="Личная страница PRIVATYZ." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +28,12 @@
           <div class="profile-top">
             <div class="avatar" id="secret-trigger-avatar" title="PRIVATYZ">
               <div class="avatar__glow"></div>
-              <img src="img/image.png" alt="Avatar of PRIVATYZ" class="avatar__img" />
+              <img
+                src="img/image.png"
+                alt="Аватар PRIVATYZ"
+                data-i18n-alt="avatarAlt"
+                class="avatar__img"
+              />
             </div>
 
             <div class="profile-actions">
@@ -38,50 +43,65 @@
                 type="button"
               >
                 <span class="status-pill__dot" id="discord-dot"></span>
-                <span id="discord-status-text">online // dev</span>
+                <span id="discord-status-text" data-i18n="discordDevStatus">в сети // разработка</span>
               </button>
 
               <div class="controls-bar">
-                <div class="theme-switcher" role="group" aria-label="Выбор темы">
+                <div
+                  class="theme-switcher"
+                  role="group"
+                  aria-label="Выбор темы"
+                  data-i18n-aria-label="themeGroup"
+                >
                   <button
                     class="theme-dot is-active"
                     data-set-theme="violet"
                     type="button"
                     aria-label="Фиолетовая тема"
+                    data-i18n-aria-label="themeViolet"
                     aria-pressed="true"
                     title="Violet"
+                    data-i18n-title="themeViolet"
                   ></button>
                   <button
                     class="theme-dot"
                     data-set-theme="emerald"
                     type="button"
                     aria-label="Изумрудная тема"
+                    data-i18n-aria-label="themeEmerald"
                     aria-pressed="false"
                     title="Emerald"
+                    data-i18n-title="themeEmerald"
                   ></button>
                   <button
                     class="theme-dot"
                     data-set-theme="cyan"
                     type="button"
                     aria-label="Голубая тема"
+                    data-i18n-aria-label="themeCyan"
                     aria-pressed="false"
                     title="Cyan"
+                    data-i18n-title="themeCyan"
                   ></button>
                   <button
                     class="theme-dot"
                     data-set-theme="crimson"
                     type="button"
                     aria-label="Малиновая тема"
+                    data-i18n-aria-label="themeCrimson"
                     aria-pressed="false"
                     title="Crimson"
+                    data-i18n-title="themeCrimson"
                   ></button>
                   <button
                     class="theme-dot"
                     data-set-theme="orange"
                     type="button"
                     aria-label="Оранжевая тема"
+                    data-i18n-aria-label="themeOrange"
                     aria-pressed="false"
                     title="Orange"
+                    data-i18n-title="themeOrange"
                   ></button>
                 </div>
 
@@ -90,10 +110,22 @@
                   id="snow-toggle"
                   type="button"
                   title="Включить / выключить снег"
+                  data-i18n-title="snowOff"
                   aria-label="Снег"
+                  data-i18n-aria-label="snowLabel"
                   aria-pressed="false"
                 >
                   ❄
+                </button>
+                <button
+                  class="snow-toggle language-toggle"
+                  id="language-toggle"
+                  type="button"
+                  title="Переключить сайт на английский"
+                  aria-label="Переключить сайт на английский"
+                  aria-pressed="false"
+                >
+                  EN
                 </button>
               </div>
             </div>
@@ -108,15 +140,15 @@
         <!-- Блок 2: Локация, живое время и фокус -->
         <article class="bento-card bento-card--meta">
           <div class="meta-item">
-            <span class="meta-label">LOCATION & LOCAL TIME</span>
+            <span class="meta-label" data-i18n="locationHeading">МЕСТОПОЛОЖЕНИЕ И МЕСТНОЕ ВРЕМЯ</span>
             <div class="location-row">
-              <span class="meta-value">Горно-Алтайск, RU</span>
+              <span class="meta-value" data-i18n="locationValue">Горно-Алтайск, RU</span>
               <span class="local-clock" id="local-clock" title="UTC+7 (Asia/Barnaul)">--:--:--</span>
             </div>
           </div>
           <div class="meta-divider"></div>
           <div class="meta-item">
-            <span class="meta-label">STACK & FOCUS</span>
+            <span class="meta-label" data-i18n="stackHeading">СТЕК И ФОКУС</span>
             <div class="tags">
               <span class="tag">UI/UX</span>
               <span class="tag">Motion</span>
@@ -142,14 +174,14 @@
 
         <!-- Блок 4: Соцсети -->
         <article class="bento-card bento-card--links">
-          <span class="meta-label">CONNECT</span>
+          <span class="meta-label" data-i18n="connect">КОНТАКТЫ</span>
           <div class="social-list">
             <a class="social-btn" href="https://t.me/pr1vatyzzz" target="_blank" rel="noreferrer">
               <span class="social-btn__left">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M9.5 14.4 9.2 18a.9.9 0 0 0 .8.9.9.9 0 0 0 .8-.3l2-2.1 3.5 2.6a1.3 1.3 0 0 0 2-.8L21.9 5a1 1 0 0 0-1.3-1.1L3 11.6a1 1 0 0 0 .1 1.9l4.2 1.3 9.3-5.8-7.1 5.4Z" />
                 </svg>
-                <span>Telegram channel</span>
+                <span data-i18n="telegramChannel">Канал Telegram</span>
               </span>
               <span class="social-btn__arrow">↗</span>
             </a>
@@ -181,11 +213,11 @@
           <div class="spotify-header">
             <div class="spotify-brand">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.78-.96a.62.62 0 1 1-.28-1.21c3.8-.87 7.07-.5 9.72 1.12.3.18.39.56.2.85Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.96-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.22 1.32.37.23.48.71.26 1.08Zm.1-2.83C14.68 8.95 9.37 8.78 6.3 9.71a.93.93 0 1 1-.54-1.79c3.53-1.07 9.4-.86 13.1 1.33a.93.93 0 0 1-.96 1.62Z"/>
+                <path d="M12 3v11.2a3.5 3.5 0 1 0 2 3.16V8.1l6-1.5V4.5L12 6.4V3Zm-1.5 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
               </svg>
-              <span>SPOTIFY LIVE</span>
+              <span id="music-service-label" data-i18n="musicLive">МУЗЫКА LIVE</span>
             </div>
-            <span class="spotify-state" id="spotify-state">OFFLINE</span>
+            <span class="spotify-state" id="spotify-state" data-i18n="offline">НЕ В СЕТИ</span>
           </div>
 
           <a
@@ -201,7 +233,8 @@
                 id="spotify-cover"
                 crossorigin="anonymous"
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23111827'/%3E%3Ccircle cx='40' cy='40' r='18' stroke='%23334155' stroke-width='3' fill='none'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%23334155'/%3E%3C/svg%3E"
-                alt="Album cover"
+                alt="Обложка альбома"
+                data-i18n-alt="albumCover"
               />
               <div class="eq-bars" id="spotify-eq" aria-hidden="true">
                 <span></span><span></span><span></span>
@@ -209,8 +242,8 @@
             </div>
 
             <div class="spotify-meta">
-              <div class="spotify-track" id="spotify-track">Ничего не играет</div>
-              <div class="spotify-artist" id="spotify-artist">Spotify в оффлайне</div>
+              <div class="spotify-track" id="spotify-track" data-i18n="nothingPlaying">Ничего не играет</div>
+              <div class="spotify-artist" id="spotify-artist" data-i18n="musicOffline">Музыка не воспроизводится</div>
               <div class="spotify-progress" id="spotify-progress-wrap" hidden>
                 <div class="spotify-progress__bar" id="spotify-progress-bar"></div>
               </div>
@@ -222,14 +255,26 @@
         <article class="bento-card bento-card--releases" id="releases-card">
           <div class="releases-header">
             <div class="releases-title-group">
-              <span class="meta-label">RELEASES // PRIVATYZ</span>
-              <span class="release-badge" id="release-status-badge">UPCOMING</span>
+              <span class="meta-label" data-i18n="releases">РЕЛИЗЫ // PRIVATYZ</span>
+              <span class="release-badge" id="release-status-badge" data-i18n="upcoming">СКОРО</span>
             </div>
 
             <div class="releases-nav" id="releases-nav" hidden>
-              <button class="nav-arrow" id="release-prev" type="button" title="Предыдущий трек">‹</button>
+              <button
+                class="nav-arrow"
+                id="release-prev"
+                type="button"
+                title="Предыдущий трек"
+                data-i18n-title="previousTrack"
+              >‹</button>
               <div class="releases-dots" id="releases-dots"></div>
-              <button class="nav-arrow" id="release-next" type="button" title="Следующий трек">›</button>
+              <button
+                class="nav-arrow"
+                id="release-next"
+                type="button"
+                title="Следующий трек"
+                data-i18n-title="nextTrack"
+              >›</button>
             </div>
           </div>
 
@@ -240,13 +285,15 @@
                 class="release-cover"
                 crossorigin="anonymous"
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230b101b'/%3E%3Ccircle cx='60' cy='60' r='28' stroke='%23253047' stroke-width='2' fill='none'/%3E%3Ccircle cx='60' cy='60' r='6' fill='%238b5cf6'/%3E%3C/svg%3E"
-                alt="Release cover"
+                alt="Обложка релиза"
+                data-i18n-alt="releaseCover"
               />
               <button
                 class="play-preview-btn"
                 id="release-play-btn"
                 type="button"
                 title="Слушать превью"
+                data-i18n-title="listenPreview"
                 hidden
               >
                 ▶
@@ -256,7 +303,7 @@
             <div class="release-info">
               <div class="release-top-line">
                 <div>
-                  <h2 class="release-title" id="release-title">Загрузка релизов...</h2>
+                  <h2 class="release-title" id="release-title" data-i18n="releaseLoading">Загрузка релизов...</h2>
                   <div class="release-meta" id="release-meta">PRIVATYZ · Ambient</div>
                 </div>
                 <div class="release-countdown" id="release-countdown" hidden></div>
@@ -275,14 +322,15 @@
         <article
           class="bento-card bento-card--game"
           aria-label="Секретная игра Змейка"
+          data-i18n-aria-label="secretGame"
           hidden
           data-secret="snake"
         >
           <div class="game__header">
             <div>
               <div class="game__badge-row">
-                <span class="secret-badge">SECRET MODULE // 0x534E4B</span>
-                <span class="db-badge" id="db-status">DB: Connecting...</span>
+                <span class="secret-badge" data-i18n="secretModule">СЕКРЕТНЫЙ МОДУЛЬ // 0x534E4B</span>
+                <span class="db-badge" id="db-status" data-i18n="databaseConnecting">БД: подключение...</span>
               </div>
               <h2 class="game__title">Snake.exe</h2>
             </div>
@@ -290,59 +338,66 @@
             <div class="game__header-right">
               <div class="game__stats">
                 <div class="stat-box">
-                  <span class="stat-box__label">SCORE</span>
+                  <span class="stat-box__label" data-i18n="score">СЧЁТ</span>
                   <span class="stat-box__val" id="snake-score">0</span>
                 </div>
                 <div class="stat-box">
-                  <span class="stat-box__label">TOP RECORD</span>
+                  <span class="stat-box__label" data-i18n="topRecord">РЕКОРД</span>
                   <span class="stat-box__val" id="snake-best">0</span>
                 </div>
               </div>
-              <button class="btn-icon" id="snake-hide" type="button" title="Скрыть модуль">✕</button>
+              <button
+                class="btn-icon"
+                id="snake-hide"
+                type="button"
+                title="Скрыть модуль"
+                data-i18n-title="hideModule"
+              >✕</button>
             </div>
           </div>
 
           <div class="game__body">
             <div class="game__canvas-wrap">
               <canvas id="snake-canvas" width="380" height="380"></canvas>
-              <div class="game__overlay-hint" id="snake-status">Нажми «Старт» (WASD / Стрелки)</div>
+              <div class="game__overlay-hint" id="snake-status" data-i18n="startHint">Нажми «Старт» (WASD / стрелки)</div>
             </div>
 
             <div class="game__panel">
               <div class="panel-box">
                 <div class="input-row">
                   <div class="field">
-                    <label class="field__label" for="snake-name">NICKNAME</label>
+                    <label class="field__label" for="snake-name" data-i18n="nickname">НИКНЕЙМ</label>
                     <input
                       class="field__input"
                       id="snake-name"
                       type="text"
                       maxlength="16"
                       placeholder="Player"
+                      data-i18n-placeholder="playerPlaceholder"
                     />
                   </div>
                   <div class="field">
-                    <label class="field__label" for="snake-skin">SNAKE SKIN</label>
+                    <label class="field__label" for="snake-skin" data-i18n="snakeSkin">ЦВЕТ ЗМЕЙКИ</label>
                     <select class="field__input" id="snake-skin">
-                      <option value="theme">Theme Accent</option>
-                      <option value="matrix">Matrix Green</option>
-                      <option value="gold">Cyber Gold</option>
-                      <option value="ghost">Stealth Ghost</option>
+                      <option value="theme" data-i18n="themeAccent">Цвет темы</option>
+                      <option value="matrix" data-i18n="matrixGreen">Зелёный Matrix</option>
+                      <option value="gold" data-i18n="cyberGold">Киберзолото</option>
+                      <option value="ghost" data-i18n="stealthGhost">Призрак</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="btn-group">
-                  <button class="btn btn--primary" id="snake-start" type="button">Старт</button>
-                  <button class="btn btn--ghost" id="snake-pause" type="button" disabled>Пауза</button>
-                  <button class="btn btn--ghost" id="snake-reset" type="button">Сброс</button>
+                  <button class="btn btn--primary" id="snake-start" type="button" data-i18n="start">Старт</button>
+                  <button class="btn btn--ghost" id="snake-pause" type="button" disabled data-i18n="pause">Пауза</button>
+                  <button class="btn btn--ghost" id="snake-reset" type="button" data-i18n="reset">Сброс</button>
                 </div>
               </div>
 
               <div class="panel-box panel-box--lb">
                 <div class="lb-head">
-                  <span class="field__label">GLOBAL LEADERBOARD</span>
-                  <button class="link-btn" id="snake-refresh" type="button">Обновить</button>
+                  <span class="field__label" data-i18n="leaderboard">ГЛОБАЛЬНАЯ ТАБЛИЦА РЕКОРДОВ</span>
+                  <button class="link-btn" id="snake-refresh" type="button" data-i18n="refresh">Обновить</button>
                 </div>
                 <ol class="lb-list" id="snake-leaderboard"></ol>
               </div>
